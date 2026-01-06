@@ -1,0 +1,24 @@
+<div class="min-h-screen bg-gray-50">
+  <nav class="bg-white shadow-lg" *ngIf="currentUser">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-blue-600">PainterSeeker</h1>
+        </div>
+        <div class="flex items-center space-x-8">
+          <a routerLink="/dashboard" routerLinkActive="text-blue-600" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Dashboard</a>
+          <a routerLink="/bookings" routerLinkActive="text-blue-600" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Bookings</a>
+          <a routerLink="/painters" routerLinkActive="text-blue-600" *ngIf="currentUser.role === 'customer'" class="text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">Find Painters</a>
+          <div class="flex items-center space-x-4">
+            <span class="text-gray-700 font-medium">{{ currentUser.name }}</span>
+            <button (click)="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+  <main class="flex-1">
+    <router-outlet></router-outlet>
+  </main>
+</div>

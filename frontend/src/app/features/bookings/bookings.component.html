@@ -1,0 +1,107 @@
+<div class="min-h-screen bg-gray-50 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">My Bookings</h1>
+        <p class="mt-2 text-gray-600">Manage and track your painting projects</p>
+      </div>
+      <a routerLink="/bookings/new" 
+         class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+        </svg>
+        New Booking
+      </a>
+    </div>
+    
+    <div class="space-y-6">
+      <div *ngFor="let booking of bookings" class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div class="flex-1">
+              <h3 class="text-xl font-semibold text-gray-900 mb-2">{{ booking.serviceType | titlecase }} Painting</h3>
+              <div class="flex items-center space-x-4 text-sm text-gray-600">
+                <div class="flex items-center">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                  {{ booking.address.city }}, {{ booking.address.state }}
+                </div>
+                <div class="flex items-center">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 0V6a2 2 0 012-2h4a2 2 0 012 2v1M8 7h8m-8 0v10a2 2 0 002 2h4a2 2 0 002-2V7m-8 0H6a2 2 0 00-2 2v10a2 2 0 002 2h2m8-12h2a2 2 0 012 2v10a2 2 0 01-2 2h-2"></path>
+                  </svg>
+                  {{ booking.areaSize }} sq ft
+                </div>
+                <div class="flex items-center">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3a2 2 0 012-2h4a2 2 0 012 2v4m-6 0V6a2 2 0 012-2h4a2 2 0 012 2v1M8 7h8m-8 0v10a2 2 0 002 2h4a2 2 0 002-2V7m-8 0H6a2 2 0 00-2 2v10a2 2 0 002 2h2m8-12h2a2 2 0 012 2v10a2 2 0 01-2 2h-2"></path>
+                  </svg>
+                  {{ booking.preferredDate | date }}
+                </div>
+              </div>
+            </div>
+            <div class="ml-4">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium" 
+                    [ngClass]="{
+                      'bg-yellow-100 text-yellow-800': booking.status === 'pending',
+                      'bg-blue-100 text-blue-800': booking.status === 'accepted',
+                      'bg-purple-100 text-purple-800': booking.status === 'in_progress',
+                      'bg-green-100 text-green-800': booking.status === 'completed',
+                      'bg-red-100 text-red-800': booking.status === 'cancelled'
+                    }">
+                <svg class="w-2 h-2 mr-1.5 rounded-full" 
+                     [ngClass]="{
+                       'bg-yellow-400': booking.status === 'pending',
+                       'bg-blue-400': booking.status === 'accepted',
+                       'bg-purple-400': booking.status === 'in_progress',
+                       'bg-green-400': booking.status === 'completed',
+                       'bg-red-400': booking.status === 'cancelled'
+                     }"></svg>
+                {{ booking.status | titlecase }}
+              </span>
+            </div>
+          </div>
+          
+          <div class="bg-gray-50 rounded-lg p-4 mb-4">
+            <p class="text-gray-700 text-sm">{{ booking.description || 'No additional details provided.' }}</p>
+          </div>
+          
+          <div class="flex items-center justify-between">
+            <div class="text-sm text-gray-600">
+              <span *ngIf="booking.estimatedCost" class="font-semibold text-green-600">
+                Estimated Cost: ${{ booking.estimatedCost }}
+              </span>
+            </div>
+            
+            <div class="flex space-x-3" *ngIf="currentUser?.role === 'painter' && booking.status === 'pending'">
+              <button (click)="updateStatus(booking._id, 'accepted')" 
+                      class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-green-600 hover:bg-green-700 transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                Accept
+              </button>
+              <button (click)="updateStatus(booking._id, 'cancelled')" 
+                      class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-white bg-red-600 hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+                Reject
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="bookings.length === 0" class="text-center py-12">
+      <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+      </svg>
+      <h3 class="mt-2 text-sm font-medium text-gray-900">No bookings found</h3>
+      <p class="mt-1 text-sm text-gray-500">You don't have any bookings yet.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+.search-form { 
+  background: white; 
+  padding: 1.5rem; 
+  border-radius: 8px; 
+  margin-bottom: 2rem; 
+}
+
+.form-row { 
+  display: flex; 
+  gap: 1rem; 
+  align-items: end; 
+}
+
+.painters-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+  gap: 1.5rem; 
+}
+
+.painter-card { 
+  background: white; 
+  padding: 1.5rem; 
+  border-radius: 8px; 
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+}
+
+.painter-details { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 1rem; 
+  margin: 1rem 0; 
+  font-size: 0.875rem; 
+}
+
+.rating { 
+  color: #f39c12; 
+  font-weight: bold; 
+}
+
+.rate { 
+  color: #27ae60; 
+  font-weight: bold; 
+}
+
+.services { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 0.5rem; 
+  margin: 1rem 0; 
+}
+
+.service-tag { 
+  background: #ecf0f1; 
+  padding: 0.25rem 0.5rem; 
+  border-radius: 12px; 
+  font-size: 0.75rem; 
+}
+
+.painter-actions { 
+  margin-top: 1rem; 
+}
